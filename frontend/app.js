@@ -30,6 +30,15 @@ const api = {
       body: JSON.stringify(payload)
     });
     return parseResponse(response);
+  },
+  async upload(path, file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await fetch(path, {
+      method: 'POST',
+      body: formData
+    });
+    return parseResponse(response);
   }
 };
 
@@ -286,6 +295,63 @@ async function handleReturnSubmit(event) {
   await loadData();
 }
 
+function renderImportResult(result) {
+  const container = document.querySelector('#importResult');
+  container.classList.remove('hidden');
+
+  const failuresHtml = result.failures.length
+    ? `<div class="import-failures">
+        ${result.failures
+          .map(
+            (f) => `
+          <div class="import-failure-item">
+            <span class="line-num">第 ${f.line} 行</span>
+            <ul class="error-list">
+              ${f.errors.map((e) => `<li>${e}</li>`).join('')}
+            </ul>
+          </div>
+        `
+          )
+          .join('')}
+      </div>`
+    : '';
+
+  container.innerHTML = `
+    <div class="import-summary">
+      <span>共 <strong>${result.total}</strong> 条数据</span>
+      <span class="success-count">成功 ${result.success} 条</span>
+      <span class="failed-count">失败 ${result.failed} 条</span>
+    </div>
+    ${failuresHtml}
+  `;
+}
+
+async function handleCsvImport(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  if (!file.name.toLowerCase().endsWith('.csv')) {
+    toast('请上传 CSV 格式的文件');
+    event.target.value = '';
+    return;
+  }
+
+  try {
+    const result = await api.upload('/api/props/import', file);
+    renderImportResult(result);
+    if (result.success > 0) {
+      await loadData();
+      toast(`成功导入 ${result.success} 条道具`);
+    } else {
+      toast('全部数据校验失败，未写入任何数据');
+    }
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    event.target.value = '';
+  }
+}
+
 function bindForms() {
   document.querySelector('#refreshBtn').addEventListener('click', loadData);
   document.querySelector('#propForm').addEventListener('submit', (event) => {
@@ -293,6 +359,9 @@ function bindForms() {
   });
   document.querySelector('#rentalForm').addEventListener('submit', (event) => {
     handleRentalSubmit(event).catch((error) => toast(error.message));
+  });
+  document.querySelector('#csvFileInput').addEventListener('change', (event) => {
+    handleCsvImport(event).catch((error) => toast(error.message));
   });
 }
 

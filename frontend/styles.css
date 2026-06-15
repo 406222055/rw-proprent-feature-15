@@ -196,6 +196,11 @@ h2 {
   gap: 18px;
 }
 
+.panel-stack {
+  display: grid;
+  gap: 18px;
+}
+
 .panel {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -368,6 +373,90 @@ th {
   color: var(--muted);
   padding: 18px;
   text-align: center;
+}
+
+.import-section {
+  padding: 18px;
+}
+
+.import-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.import-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.import-actions a,
+.file-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.import-result {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--soft);
+}
+
+.import-result.hidden {
+  display: none;
+}
+
+.import-summary {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.import-summary .success-count {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.import-summary .failed-count {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.import-failures {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.import-failure-item {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.import-failure-item:first-child {
+  border-top: 0;
+}
+
+.import-failure-item .line-num {
+  font-weight: 700;
+  color: var(--danger);
+  margin-right: 8px;
+}
+
+.import-failure-item .error-list {
+  color: var(--muted);
+  margin-top: 4px;
+  padding-left: 16px;
+}
+
+.import-failure-item .error-list li {
+  list-style: disc;
 }
 
 .toast {

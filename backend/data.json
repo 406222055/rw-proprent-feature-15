@@ -1,6 +1,34 @@
 {
   "props": [
     {
+      "id": "prop-mqewszs6-1udg2t",
+      "code": "P-TEST-002",
+      "name": "测试道具2",
+      "category": "家具陈设",
+      "replacementValue": 500,
+      "dailyRate": 30,
+      "deposit": 100,
+      "stockTotal": 5,
+      "stockAvailable": 5,
+      "conditionNote": "有轻微划痕",
+      "status": "available",
+      "createdAt": "2026-06-15T07:46:17.766Z"
+    },
+    {
+      "id": "prop-mqewszs5-tqvx1r",
+      "code": "P-TEST-001",
+      "name": "测试道具1",
+      "category": "电子道具",
+      "replacementValue": 1000,
+      "dailyRate": 50,
+      "deposit": 200,
+      "stockTotal": 10,
+      "stockAvailable": 10,
+      "conditionNote": "测试用道具",
+      "status": "available",
+      "createdAt": "2026-06-15T07:46:17.765Z"
+    },
+    {
       "id": "prop-camera-01",
       "code": "P-CAM-001",
       "name": "复古手持摄影机",
@@ -9,9 +37,9 @@
       "dailyRate": 260,
       "deposit": 2000,
       "stockTotal": 2,
-      "stockAvailable": 2,
+      "stockAvailable": 0,
       "conditionNote": "外壳做旧，镜头盖可拆",
-      "status": "available",
+      "status": "rented_out",
       "createdAt": "2026-06-15T00:00:00.000Z"
     },
     {
@@ -43,5 +71,74 @@
       "createdAt": "2026-06-15T00:00:00.000Z"
     }
   ],
-  "rentals": []
+  "rentals": [
+    {
+      "id": "rental-mqewk1hs-q72f3a",
+      "orderNo": "RO20260615002",
+      "crewName": "南城旧梦剧组",
+      "contactName": "李导演",
+      "contactPhone": "13900000002",
+      "sceneName": "老街外景",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-25",
+      "status": "rented",
+      "rentTotal": 1560,
+      "depositTotal": 2000,
+      "compensationTotal": 0,
+      "paidTotal": 0,
+      "note": "",
+      "createdAt": "2026-06-15T07:39:20.080Z",
+      "returnedAt": null,
+      "items": [
+        {
+          "id": "item-mqewk1hs-pqxnmb",
+          "propId": "prop-camera-01",
+          "propName": "复古手持摄影机",
+          "quantity": 1,
+          "dailyRate": 260,
+          "deposit": 2000,
+          "days": 6,
+          "rentAmount": 1560,
+          "depositAmount": 2000,
+          "returnCondition": "",
+          "damageLevel": "none",
+          "compensationAmount": 0
+        }
+      ]
+    },
+    {
+      "id": "rental-mqewk1hn-61sjnz",
+      "orderNo": "RO20260615001",
+      "crewName": "北城夜戏剧组",
+      "contactName": "张制片",
+      "contactPhone": "13800000001",
+      "sceneName": "咖啡馆内景",
+      "startDate": "2026-06-15",
+      "endDate": "2026-06-18",
+      "status": "rented",
+      "rentTotal": 1040,
+      "depositTotal": 2000,
+      "compensationTotal": 0,
+      "paidTotal": 0,
+      "note": "",
+      "createdAt": "2026-06-15T07:39:20.075Z",
+      "returnedAt": null,
+      "items": [
+        {
+          "id": "item-mqewk1hn-hepckn",
+          "propId": "prop-camera-01",
+          "propName": "复古手持摄影机",
+          "quantity": 1,
+          "dailyRate": 260,
+          "deposit": 2000,
+          "days": 4,
+          "rentAmount": 1040,
+          "depositAmount": 2000,
+          "returnCondition": "",
+          "damageLevel": "none",
+          "compensationAmount": 0
+        }
+      ]
+    }
+  ]
 }

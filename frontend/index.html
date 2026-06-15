@@ -66,22 +66,40 @@
 
         <section class="view" id="props">
           <div class="content-grid">
-            <section class="panel">
-              <div class="panel-head">
-                <h2>新增道具</h2>
-              </div>
-              <form id="propForm" class="form-grid">
-                <label>编号<input name="code" required placeholder="P-SET-001" /></label>
-                <label>名称<input name="name" required placeholder="霓虹招牌" /></label>
-                <label>分类<input name="category" required placeholder="场景陈设" /></label>
-                <label>替换价<input name="replacementValue" type="number" min="0" required /></label>
-                <label>日租金<input name="dailyRate" type="number" min="0" required /></label>
-                <label>押金<input name="deposit" type="number" min="0" required /></label>
-                <label>库存<input name="stockTotal" type="number" min="1" required /></label>
-                <label class="wide">成色备注<input name="conditionNote" placeholder="入库时的划痕、缺件或特殊说明" /></label>
-                <button type="submit" class="primary-action wide">保存道具</button>
-              </form>
-            </section>
+            <div class="panel-stack">
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>新增道具</h2>
+                </div>
+                <form id="propForm" class="form-grid">
+                  <label>编号<input name="code" required placeholder="P-SET-001" /></label>
+                  <label>名称<input name="name" required placeholder="霓虹招牌" /></label>
+                  <label>分类<input name="category" required placeholder="场景陈设" /></label>
+                  <label>替换价<input name="replacementValue" type="number" min="0" required /></label>
+                  <label>日租金<input name="dailyRate" type="number" min="0" required /></label>
+                  <label>押金<input name="deposit" type="number" min="0" required /></label>
+                  <label>库存<input name="stockTotal" type="number" min="1" required /></label>
+                  <label class="wide">成色备注<input name="conditionNote" placeholder="入库时的划痕、缺件或特殊说明" /></label>
+                  <button type="submit" class="primary-action wide">保存道具</button>
+                </form>
+              </section>
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>批量导入</h2>
+                </div>
+                <div class="import-section">
+                  <p class="import-desc">下载模板后填写，再上传 CSV 文件批量新增道具。</p>
+                  <div class="import-actions">
+                    <a href="/api/props/template" class="secondary-action" download>下载导入模板</a>
+                    <label class="primary-action file-upload-btn">
+                      选择文件上传
+                      <input type="file" id="csvFileInput" accept=".csv" hidden />
+                    </label>
+                  </div>
+                  <div id="importResult" class="import-result hidden"></div>
+                </div>
+              </section>
+            </div>
             <section class="panel list-panel">
               <div class="panel-head">
                 <h2>道具库存</h2>
